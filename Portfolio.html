@@ -1,0 +1,756 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>Revolution Portfolio</title> 
+    <link 
+href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&display=swap" 
+rel="stylesheet"> 
+    <script src="https://cdn.tailwindcss.com"></script> 
+    <style> 
+        :root { 
+            --primary: #6c63ff; 
+            --secondary: #ff6584; 
+            --dark: #2d3748; 
+            --light: #f7fafc; 
+        } 
+ 
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            font-family: 'Space Grotesk', sans-serif; 
+        } 
+ 
+        body { 
+            background-color: var(--light); 
+            color: var(--dark); 
+            overflow-x: hidden; 
+        } 
+ 
+        .glass-card { 
+            background: rgba(255, 255, 255, 0.8); 
+            backdrop-filter: blur(10px); 
+            -webkit-backdrop-filter: blur(10px); 
+            border-radius: 16px; 
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1); 
+        } 
+ 
+        .text-gradient { 
+            background: linear-gradient(45deg, var(--primary), var(--secondary)); 
+            -webkit-background-clip: text; 
+            background-clip: text; 
+            color: transparent; 
+        } 
+ 
+        .nav-link { 
+            position: relative; 
+        } 
+ 
+        .nav-link::after { 
+            content: ''; 
+            position: absolute; 
+            width: 0; 
+            height: 2px; 
+            bottom: -4px; 
+            left: 0; 
+            background-color: var(--primary); 
+            transition: width 0.3s ease; 
+        } 
+ 
+        .nav-link:hover::after { 
+            width: 100%; 
+        } 
+ 
+        .project-card { 
+            transition: all 0.3s ease; 
+            transform-style: preserve-3d; 
+        } 
+ 
+        .project-card:hover { 
+            transform: translateY(-10px) scale(1.02); 
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); 
+        } 
+ 
+        .skill-bar { 
+            height: 8px; 
+            background: #e2e8f0; 
+            border-radius: 4px; 
+            overflow: hidden; 
+        } 
+ 
+        .skill-progress { 
+            height: 100%; 
+            background: linear-gradient(90deg, var(--primary), var(--secondary)); 
+            border-radius: 4px; 
+            transition: width 1s ease-in-out; 
+        } 
+ 
+        @keyframes float { 
+            0%, 100% { 
+                transform: translateY(0); 
+            } 
+            50% { 
+                transform: translateY(-20px); 
+            } 
+        } 
+ 
+        .floating { 
+            animation: float 6s ease-in-out infinite; 
+        } 
+ 
+        .shape-blob { 
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            width: 500px; 
+            height: 500px; 
+            border-radius: 30% 50% 20% 40%; 
+            animation: transform 20s ease-in-out infinite both alternate, movement_one 40s ease-in-out 
+infinite both; 
+            opacity: 0.1; 
+            background: var(--primary); 
+            z-index: -1; 
+        } 
+ 
+        .shape-blob.two { 
+            left: auto; 
+            right: 0; 
+            top: 100px; 
+            animation: transform 30s ease-in-out infinite both alternate, movement_two 60s ease-in-out 
+infinite both; 
+            background: var(--secondary); 
+        } 
+ 
+        @keyframes transform { 
+            0%, 100% { border-radius: 33% 67% 70% 30% / 30% 30% 70% 70%; }  
+            20% { border-radius: 37% 63% 51% 49% / 37% 65% 35% 63%; }  
+            40% { border-radius: 46% 54% 38% 62% / 43% 90% 10% 57%; } 
+            60% { border-radius: 30% 70% 70% 30% / 30% 48% 52% 70%; } 
+            80% { border-radius: 38% 62% 38% 62% / 38% 62% 38% 62%; } 
+        } 
+ 
+        @keyframes movement_one { 
+            0%, 100% { transform: none; } 
+            50% { transform: translate(50%, 20%) rotateY(10deg) scale(1.2); } 
+        } 
+ 
+        @keyframes movement_two { 
+            0%, 100% { transform: none; } 
+            50% { transform: translate(-50%, 20%) rotate(-10deg) scale(0.9); } 
+        } 
+    </style> 
+</head> 
+<body> 
+    <!-- Background shapes --> 
+    <div class="shape-blob"></div> 
+    <div class="shape-blob two"></div> 
+ 
+    <!-- Navigation --> 
+    <nav class="glass-card fixed w-full z-50"> 
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> 
+            <div class="flex justify-between h-16 md:h-20 items-center"> 
+                <div class="flex items-center"> 
+                </div> 
+                <div class="hidden md:flex space-x-8"> 
+                    <a href="#home" class="nav-link text-gray-700 hover:text-gray-900 px-3 py-2">Home</a> 
+                    <a href="#about" class="nav-link text-gray-700 hover:text-gray-900 px-3 py-2">About</a> 
+                    <a href="#work" class="nav-link text-gray-700 hover:text-gray-900 px-3 py-2">Work</a> 
+                    <a href="#skills" class="nav-link text-gray-700 hover:text-gray-900 px-3 py-2">Skills</a> 
+                    <a href="#contact" class="nav-link text-gray-700 hover:text-gray-900 px-3 py-2">Contact</a> 
+                </div> 
+                <div class="md:hidden"> 
+                    <button class="mobile-menu-button p-2 focus:outline-none"> 
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" 
+xmlns="http://www.w3.org/2000/svg"> 
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 
+12h16M4 18h16"></path> 
+                        </svg> 
+                    </button> 
+                </div> 
+            </div> 
+        </div> 
+    </nav> 
+ 
+    <!-- Mobile Menu --> 
+    <div class="mobile-menu hidden fixed w-full mt-16 md:hidden bg-white z-40 glass-card"> 
+        <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3"> 
+            <a href="#home" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 
+hover:text-gray-900 hover:bg-gray-50">Home</a> 
+            <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 
+hover:text-gray-900 hover:bg-gray-50">About</a> 
+            <a href="#work" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 
+hover:text-gray-900 hover:bg-gray-50">Work</a> 
+            <a href="#skills" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 
+hover:text-gray-900 hover:bg-gray-50">Skills</a> 
+            <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 
+hover:text-gray-900 hover:bg-gray-50">Contact</a> 
+        </div> 
+    </div> 
+ 
+    <!-- Hero Section --> 
+    <section id="home" class="min-h-screen flex items-center pt-16"> 
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20"> 
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center"> 
+                <div> 
+                    <h1 class="text-4xl md:text-6xl font-bold mb-6">I'm <span class="text-gradient">Web 
+Developer</span></h1> 
+                    <p class="text-gray-600 mb-8 max-w-lg"> 
+                                           I'm a web developer passionate about building responsive and user-friendly 
+websites. I specialize in HTML, CSS, and JavaScript. 
+                    </p> 
+                    <div class="flex space-x-4"> 
+                        <a href="#work" class="px-6 py-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white 
+rounded-full font-medium hover:shadow-lg transition-all duration-300">View Work</a> 
+                        <a href="#contact" class="px-6 py-3 border-2 border-purple-600 text-purple-600 
+rounded-full font-medium hover:bg-purple-600 hover:text-white transition-all duration-300">Contact 
+Me</a> 
+                    </div> 
+                </div> 
+                <div class="relative"> 
+                    <div class="w-64 h-64 md:w-80 md:h-80 mx-auto floating"> 
+                        <img src="c:\Users\Admin\Downloads\me.jpg" alt="Professional smiling mixed-race male 
+designer in late 20s working on a laptop in a modern office space" class="rounded-full object-cover w-full 
+h-full shadow-2xl border-4 border-white"> 
+                    </div> 
+                </div> 
+            </div> 
+        </div> 
+    </section> 
+ 
+   <!-- About Section --> 
+<section id="about" class="py-20 bg-white bg-opacity-80"> 
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> 
+        <div class="text-center mb-16"> 
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">About <span 
+class="text-gradient">Me</span></h2> 
+            <div class="w-20 h-1 bg-gradient-to-r from-purple-600 to-pink-600 mx-auto"></div> 
+        </div> 
+        <div class="flex flex-col md:flex-row justify-center items-center gap-12"> 
+            <div class="text-center md:text-left"> 
+                <h3 class="text-2xl font-bold mb-6">Who am I?</h3> 
+                <p class="text-gray-600 mb-6"> 
+                    I'm constantly learning new technologies and best practices to improve my craft and stay 
+up-to-date in the fast-evolving world of web development. My goal is to build digital experiences that not 
+only look good but also perform well and provide real value to users. 
+                </p> 
+                <p class="text-gray-600 mb-6"> 
+                    I believe technology should adapt to humans, not the other way around. My mission is to 
+build interfaces that disappear, making complex technologies feel intuitive and accessible. 
+                </p> 
+                <div class="grid grid-cols-2 gap-4"> 
+                    <div class="flex items-center"> 
+                        <div class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center mr-3"> 
+                            <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 
+24" xmlns="http://www.w3.org/2000/svg"> 
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 
+4L19 7"></path> 
+                            </svg> 
+                        </div> 
+                        <span class="font-medium">UI/UX Design</span> 
+                    </div> 
+                    <div class="flex items-center"> 
+                        <div class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center mr-3"> 
+                            <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 
+24" xmlns="http://www.w3.org/2000/svg"> 
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 
+4L19 7"></path> 
+                            </svg> 
+                        </div> 
+                        <span class="font-medium">Web Development</span> 
+                    </div> 
+                    <div class="flex items-center"> 
+                        <div class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center mr-3"> 
+                            <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 
+24" xmlns="http://www.w3.org/2000/svg"> 
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 
+4L19 7"></path> 
+                            </svg> 
+                        </div> 
+                        <span class="font-medium">Mobile Apps</span> 
+                    </div> 
+                    <div class="flex items-center"> 
+                        <div class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center mr-3"> 
+                            <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 
+24" xmlns="http://www.w3.org/2000/svg"> 
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 
+4L19 7"></path> 
+                            </svg> 
+                        </div> 
+                        <span class="font-medium">Product Strategy</span> 
+                    </div> 
+                </div> 
+            </div> 
+        </div> 
+    </div> 
+</section> 
+ 
+<!-- Work Section --> 
+    <section id="work" class="py-20 bg-gray-50"> 
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> 
+            <div class="text-center mb-16"> 
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">My <span 
+class="text-gradient">Work</span></h2> 
+                <div class="w-20 h-1 bg-gradient-to-r from-purple-600 to-pink-600 mx-auto"></div> 
+            </div> 
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"> 
+                <!-- Project 1 --> 
+                <div class="project-card glass-card overflow-hidden rounded-xl"> 
+                    <div class="relative overflow-hidden h-60"> 
+                        <img src="c:\Users\Admin\Downloads\Fertilizer.jpg" alt="Modern banking app dashboard 
+showing financial analytics in dark mode with vibrant purple accents" class="w-full h-full object-cover 
+transition-all duration-500 hover:scale-110"> 
+                        <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-0 
+hover:opacity-70 transition-opacity duration-300 flex items-end"> 
+                            <div class="p-6 translate-y-8 group-hover:translate-y-0 transition-transform 
+duration-300"> 
+                                <a href="#" class="inline-block px-4 py-2 bg-white text-purple-600 rounded-full 
+font-medium text-sm">View Case Study</a> 
+                            </div> 
+                        </div> 
+                    </div> 
+                    <div class="p-6"> 
+                        <h3 class="text-xl font-bold mb-2">Fertilizer Recommendation System</h3> 
+                        <p class="text-gray-600 mb-4">Developed a smart recommendation system that suggests 
+optimal fertilizers based on soil type, crop, and environmental conditions.</p> 
+                    </div> 
+                </div> 
+                <!-- Project 2 --> 
+                <div class="project-card glass-card overflow-hidden rounded-xl"> 
+                    <div class="relative overflow-hidden h-60"> 
+                        <img src="c:\Users\Admin\Downloads\Mango.jpg" alt="Health tracking mobile app showing 
+activity metrics with clean white interface and teal accent colors" class="w-full h-full object-cover 
+transition-all duration-500 hover:scale-110"> 
+                        <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-0 
+hover:opacity-70 transition-opacity duration-300 flex items-end"> 
+                            <div class="p-6 translate-y-8 group-hover:translate-y-0 transition-transform 
+duration-300"> 
+                                <a href="#" class="inline-block px-4 py-2 bg-white text-purple-600 rounded-full 
+font-medium text-sm">View Case Study</a> 
+                            </div> 
+                        </div> 
+                    </div> 
+                    <div class="p-6"> 
+                        <h3 class="text-xl font-bold mb-2">Mango Billing System</h3> 
+                        <p class="text-gray-600 mb-4">Created a billing software tailored for mango vendors and 
+distributors.</p> 
+                    </div> 
+                </div> 
+                <!-- Project 3 --> 
+                <div class="project-card glass-card overflow-hidden rounded-xl"> 
+                    <div class="relative overflow-hidden h-60"> 
+                        <img src="c:\Users\Admin\Downloads\Agriconnect.jpg" alt="E-commerce product page 
+with immersive 3D product viewer and minimalistic design in a light color scheme" class="w-full h-full 
+object-cover transition-all duration-500 hover:scale-110"> 
+                        <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-0 
+hover:opacity-70 transition-opacity duration-300 flex items-end"> 
+                            <div class="p-6 translate-y-8 group-hover:translate-y-0 transition-transform 
+duration-300"> 
+                                <a href="#" class="inline-block px-4 py-2 bg-white text-purple-600 rounded-full 
+font-medium text-sm">View Case Study</a> 
+                            </div> 
+                        </div> 
+                    </div> 
+                    <div class="p-6"> 
+                        <h3 class="text-xl font-bold mb-2">AgriConnect</h3> 
+                        <p class="text-gray-600 mb-4">The system allows farmers and landowners to generate, 
+sign, and store land contracts digitally with legal compliance and transparent tracking.</p> 
+                    </div> 
+                </div> 
+            </div> 
+            <div class="text-center mt-12"> 
+                <a href="#" class="inline-block px-6 py-3 border-2 border-purple-600 text-purple-600 
+rounded-full font-medium hover:bg-purple-600 hover:text-white transition-all duration-300">View All 
+Projects</a> 
+            </div> 
+        </div> 
+    </section> 
+ 
+ 
+    <!-- Skills Section --> 
+    <section id="skills" class="py-20 bg-white bg-opacity-80"> 
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> 
+            <div class="text-center mb-16"> 
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Technical <span 
+class="text-gradient">Skills</span></h2> 
+                <div class="w-20 h-1 bg-gradient-to-r from-purple-600 to-pink-600 mx-auto"></div> 
+            </div> 
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8"> 
+                <!-- Design Skills --> 
+                <div class="glass-card p-8 rounded-xl"> 
+                    <div class="w-14 h-14 bg-purple-100 rounded-lg flex items-center justify-center mb-6"> 
+                        <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 
+24" xmlns="http://www.w3.org/2000/svg"> 
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 
+01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 
+7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path> 
+                        </svg> 
+                    </div> 
+                    <h3 class="text-xl font-bold mb-4">Design</h3> 
+                    <ul class="space-y-3"> 
+                        <li class="flex items-center"> 
+                            <svg class="w-5 h-5 text-purple-600 mr-2" fill="currentColor" viewBox="0 0 20 20" 
+xmlns="http://www.w3.org/2000/svg"> 
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 
+00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" 
+clip-rule="evenodd"></path> 
+                            </svg> 
+                            UI/UX Basics 
+                        </li> 
+                        <li class="flex items-center"> 
+                            <svg class="w-5 h-5 text-purple-600 mr-2" fill="currentColor" viewBox="0 0 20 20" 
+xmlns="http://www.w3.org/2000/svg"> 
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 
+00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" 
+clip-rule="evenodd"></path> 
+                            </svg> 
+                            Interface Design 
+                        </li> 
+                        <li class="flex items-center"> 
+                            <svg class="w-5 h-5 text-purple-600 mr-2" fill="currentColor" viewBox="0 0 20 20" 
+xmlns="http://www.w3.org/2000/svg"> 
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 
+00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" 
+clip-rule="evenodd"></path> 
+                            </svg> 
+                            Interaction Design 
+                        </li> 
+                        <li class="flex items-center"> 
+                            <svg class="w-5 h-5 text-purple-600 mr-2" fill="currentColor" viewBox="0 0 20 20" 
+xmlns="http://www.w3.org/2000/svg"> 
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 
+00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" 
+clip-rule="evenodd"></path> 
+                            </svg> 
+                            Prototyping 
+                        </li> 
+                    </ul> 
+                </div> 
+                <!-- Development Skills --> 
+                <div class="glass-card p-8 rounded-xl"> 
+                    <div class="w-14 h-14 bg-purple-100 rounded-lg flex items-center justify-center mb-6"> 
+                        <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 
+24" xmlns="http://www.w3.org/2000/svg"> 
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 
+20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path> 
+                        </svg> 
+                    </div> 
+                    <h3 class="text-xl font-bold mb-4">Development</h3> 
+                    <ul class="space-y-3"> 
+                        <li class="flex items-center"> 
+                            <svg class="w-5 h-5 text-purple-600 mr-2" fill="currentColor" viewBox="0 0 20 20" 
+xmlns="http://www.w3.org/2000/svg"> 
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 
+00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" 
+clip-rule="evenodd"></path> 
+                            </svg> 
+                            HTML, CSS  
+                        </li> 
+                        <li class="flex items-center"> 
+                            <svg class="w-5 h-5 text-purple-600 mr-2" fill="currentColor" viewBox="0 0 20 20" 
+xmlns="http://www.w3.org/2000/svg"> 
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 
+00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" 
+clip-rule="evenodd"></path> 
+                            </svg> 
+                            React, Node.js 
+                        </li> 
+                        <li class="flex items-center"> 
+                            <svg class="w-5 h-5 text-purple-600 mr-2" fill="currentColor" viewBox="0 0 20 20" 
+xmlns="http://www.w3.org/2000/svg"> 
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 
+00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" 
+clip-rule="evenodd"></path> 
+                            </svg> 
+                           JavaScript 
+                        </li> 
+                        <li class="flex items-center"> 
+                            <svg class="w-5 h-5 text-purple-600 mr-2" fill="currentColor" viewBox="0 0 20 20" 
+xmlns="http://www.w3.org/2000/svg"> 
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 
+00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" 
+clip-rule="evenodd"></path> 
+                            </svg> 
+                            Responsive Design 
+                        </li> 
+                    </ul> 
+                </div> 
+                <!-- Tools --> 
+                <div class="glass-card p-8 rounded-xl"> 
+                    <div class="w-14 h-14 bg-purple-100 rounded-lg flex items-center justify-center mb-6"> 
+                        <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 
+24" xmlns="http://www.w3.org/2000/svg"> 
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 
+4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 
+1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 
+3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 
+00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 
+0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 
+2.572-1.065z"></path> 
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 
+11-6 0 3 3 0 016 0z"></path> 
+                        </svg> 
+                    </div> 
+                    <h3 class="text-xl font-bold mb-4">Tools</h3> 
+                    <ul class="space-y-3"> 
+                        <li class="flex items-center"> 
+                            <svg class="w-5 h-5 text-purple-600 mr-2" fill="currentColor" viewBox="0 0 20 20" 
+xmlns="http://www.w3.org/2000/svg"> 
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 
+00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" 
+clip-rule="evenodd"></path> 
+                            </svg> 
+                            Figma, Adobe XD, Sketch 
+                        </li> 
+                        <li class="flex items-center"> 
+                            <svg class="w-5 h-5 text-purple-600 mr-2" fill="currentColor" viewBox="0 0 20 20" 
+xmlns="http://www.w3.org/2000/svg"> 
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 
+00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" 
+clip-rule="evenodd"></path> 
+                            </svg> 
+                            Git, GitHub 
+                        </li> 
+                        <li class="flex items-center"> 
+                            <svg class="w-5 h-5 text-purple-600 mr-2" fill="currentColor" viewBox="0 0 20 20" 
+xmlns="http://www.w3.org/2000/svg"> 
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 
+00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" 
+clip-rule="evenodd"></path> 
+                            </svg> 
+                            VS Code (IDE) 
+                        </li> 
+                        <li class="flex items-center"> 
+                            <svg class="w-5 h-5 text-purple-600 mr-2" fill="currentColor" viewBox="0 0 20 20" 
+xmlns="http://www.w3.org/2000/svg"> 
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 
+00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" 
+clip-rule="evenodd"></path> 
+                            </svg> 
+                           Canva/Photoshop 
+                        </li> 
+                    </ul> 
+                </div> 
+            </div> 
+        </div> 
+    </section> 
+ 
+    <!-- Contact Section --> 
+    <section id="contact" class="py-20 bg-gray-900 text-white"> 
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> 
+            <div class="text-center mb-16"> 
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Get In <span 
+class="text-gradient">Touch</span></h2> 
+                <div class="w-20 h-1 bg-gradient-to-r from-purple-600 to-pink-600 mx-auto"></div> 
+            </div> 
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12"> 
+                <div> 
+                    <h3 class="text-xl font-bold mb-6">Let's talk about your project</h3> 
+                    <p class="text-gray-300 mb-8"> 
+                        I'm currently available for select freelance opportunities, innovative collaborations, and 
+revolutionary projects. Have something in mind? Get in touch and let's make magic happen. 
+                    </p> 
+                    <div class="space-y-4"> 
+                        <div class="flex items-center"> 
+                            <div class="w-10 h-10 rounded-full bg-purple-600 bg-opacity-20 flex items-center 
+justify-center mr-4"> 
+                                <svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 
+24 24" xmlns="http://www.w3.org/2000/svg"> 
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 
+8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 
+2z"></path> 
+                                </svg> 
+                            </div> 
+                            <div> 
+                                <p class="text-gray-400 text-sm">Email</p> 
+                                <p class="hover:text-purple-400 transition-colors 
+duration-200">preranatelange63@gmail.com</p> 
+                            </div> 
+                        </div> 
+                        <div class="flex items-center"> 
+                            <div class="w-10 h-10 rounded-full bg-purple-600 bg-opacity-20 flex items-center 
+justify-center mr-4"> 
+                                <svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 
+24 24" xmlns="http://www.w3.org/2000/svg"> 
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 
+0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 
+5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 
+14.284 3 6V5z"></path> 
+                                </svg> 
+                            </div> 
+                            <div> 
+                                <p class="text-gray-400 text-sm">Phone</p> 
+                                <p class="hover:text-purple-400 transition-colors duration-200">9699522576</p> 
+                            </div> 
+                        </div> 
+                        <div class="flex items-center"> 
+                            <div class="w-10 h-10 rounded-full bg-purple-600 bg-opacity-20 flex items-center 
+justify-center mr-4"> 
+                                <svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 
+24 24" xmlns="http://www.w3.org/2000/svg"> 
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 
+16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path> 
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 
+11a3 3 0 11-6 0 3 3 0 016 0z"></path> 
+                                </svg> 
+                            </div> 
+                            <div> 
+                                <p class="text-gray-400 text-sm">Location</p> 
+                                <p class="hover:text-purple-400 transition-colors duration-200">Roha,Raigad</p> 
+                            </div> 
+                        </div> 
+                    </div> 
+                    <div class="flex space-x-4 mt-8"> 
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 hover:bg-purple-600 
+transition-colors duration-200 flex items-center justify-center"> 
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" 
+xmlns="http://www.w3.org/2000/svg"> 
+                                <path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 
+12-12-5.373-12-12-12zm-2 16h-2v-6h2v6zm-1-6.891c-.607 0-1.1-.496-1.1-1.109 0-.612.492-1.109 
+1.1-1.109s1.1.497 1.1 1.109c0 .613-.493 1.109-1.1 1.109zm8 
+6.891h-1.998v-2.861c0-1.881-2.002-1.722-2.002 0v2.861h-2v-6h2v1.093c.872-1.616 4-1.736 4 
+1.548v3.359z"/> 
+                            </svg> 
+                        </a> 
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 hover:bg-purple-600 
+transition-colors duration-200 flex items-center justify-center"> 
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" 
+xmlns="http://www.w3.org/2000/svg"> 
+                                <path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 
+12-12-5.373-12-12-12zm-2 16h-2v-6h2v6zm-1-6.891c-.607 0-1.1-.496-1.1-1.109 0-.612.492-1.109 
+1.1-1.109s1.1.497 1.1 1.109c0 .613-.493 1.109-1.1 1.109zm8 
+6.891h-1.998v-2.861c0-1.881-2.002-1.722-2.002 0v2.861h-2v-6h2v1.093c.872-1.616 4-1.736 4 
+1.548v3.359z"/> 
+                            </svg> 
+                        </a> 
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 hover:bg-purple-600 
+transition-colors duration-200 flex items-center justify-center"> 
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" 
+xmlns="http://www.w3.org/2000/svg"> 
+                                <path d="M12 0c-6.626 0-12 5.373-12 12s5.373 12 12 12 12-5.373 
+12-12-5.373-12-12-12zm6.066 9.645c.183 4.04-2.83 8.544-8.164 8.544-1.622 0-3.131-.476-4.402-1.291 
+1.524.18 3.045-.244 4.252-1.189-1.256-.023-2.317-.854-2.684-1.995.451.086.895.061 
+1.298-.049-1.381-.278-2.335-1.522-2.304-2.853.388.215.83.344 
+1.301.359-1.279-.855-1.641-2.544-.889-3.835 1.416 1.738 3.533 2.881 5.92 3.001-.419-1.796.944-3.527 
+2.799-3.527.825 0 1.572.349 2.098.907.654-.128 1.27-.368 1.824-.697-.215.671-.67 1.233-1.263 
+1.589.581-.07 1.135-.224 1.649-.453-.384.578-.87 1.084-1.433 1.489z"/> 
+                            </svg> 
+                        </a> 
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 hover:bg-purple-600 
+transition-colors duration-200 flex items-center justify-center"> 
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" 
+xmlns="http://www.w3.org/2000/svg"> 
+                                <path d="M12 0c-6.626 0-12 5.373-12 12s5.373 12 12 12 12-5.373 
+12-12-5.373-12-12-12zm-2 16h-2v-6h2v6zm-1-6.891c-.607 0-1.1-.496-1.1-1.109 0-.612.492-1.109 
+1.1-1.109s1.1.497 1.1 1.109c0 .613-.493 1.109-1.1 1.109zm8 
+6.891h-1.998v-2.861c0-1.881-2.002-1.722-2.002 0v2.861h-2v-6h2v1.093c.872-1.616 4-1.736 4 
+1.548v3.359z"/> 
+                            </svg> 
+                        </a> 
+                    </div> 
+                </div> 
+                <div class="glass-card p-8 rounded-xl"> 
+                    <form> 
+                        <div class="grid grid-cols-1 gap-6"> 
+                            <div> 
+                                <label for="name" class="block text-sm font-medium mb-1">Name</label> 
+                                <input type="text" id="name" class="w-full px-4 py-2 rounded-lg bg-gray-800 border 
+border-gray-700 focus:border-purple-500 focus:outline-none transition-colors duration-300"> 
+                            </div> 
+                            <div> 
+                                <label for="email" class="block text-sm font-medium mb-1">Email</label> 
+                                <input type="email" id="email" class="w-full px-4 py-2 rounded-lg bg-gray-800 border 
+border-gray-700 focus:border-purple-500 focus:outline-none transition-colors duration-300"> 
+                            </div> 
+                            <div> 
+                                <label for="subject" class="block text-sm font-medium mb-1">Subject</label> 
+                                <input type="text" id="subject" class="w-full px-4 py-2 rounded-lg bg-gray-800 border 
+border-gray-700 focus:border-purple-500 focus:outline-none transition-colors duration-300"> 
+                            </div> 
+                            <div> 
+                                <label for="message" class="block text-sm font-medium mb-1">Message</label> 
+                                <textarea id="message" rows="4" class="w-full px-4 py-2 rounded-lg bg-gray-800 
+border border-gray-700 focus:border-purple-500 focus:outline-none transition-colors 
+duration-300"></textarea> 
+                            </div> 
+                            <div> 
+                                <button type="submit" class="w-full px-6 py-3 bg-gradient-to-r from-purple-600 
+to-pink-600 text-white rounded-lg font-medium hover:shadow-lg transition-all duration-300">Send 
+Message</button> 
+                            </div> 
+                        </div> 
+                    </form> 
+                </div> 
+            </div> 
+        </div> 
+    </section> 
+ 
+    <!-- Footer --> 
+    <footer class="bg-gray-900 text-gray-400 py-8 border-t border-gray-800"> 
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> 
+            <div class="flex flex-col md:flex-row justify-between items-center"> 
+                <div class="mb-4 md:mb-0"> 
+                </div> 
+            </div> 
+        </div> 
+    </footer> 
+ 
+    <script> 
+        // Mobile menu toggle 
+        const mobileMenuButton = document.querySelector('.mobile-menu-button'); 
+        const mobileMenu = document.querySelector('.mobile-menu'); 
+ 
+        mobileMenuButton.addEventListener('click', () => { 
+            mobileMenu.classList.toggle('hidden'); 
+        }); 
+ 
+        // Smooth scrolling for anchor links 
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => { 
+            anchor.addEventListener('click', function (e) { 
+                e.preventDefault(); 
+                 
+                mobileMenu.classList.add('hidden'); 
+                 
+                document.querySelector(this.getAttribute('href')).scrollIntoView({ 
+                    behavior: 'smooth' 
+                }); 
+            }); 
+        }); 
+ 
+        // Current year in footer 
+        document.getElementById('year').textContent = new Date().getFullYear(); 
+ 
+        // Animate skill bars on scroll 
+        const animateSkillBars = () => { 
+            const skillBars = document.querySelectorAll('.skill-progress'); 
+            skillBars.forEach(bar => { 
+                const width = bar.style.width; 
+                bar.style.width = '0'; 
+                setTimeout(() => { 
+                    bar.style.width = width; 
+                }, 100); 
+            }); 
+        }; 
+ 
+        // Intersection Observer for skill bars animation 
+        const observerOptions = { 
+            threshold: 0.5 
+        }; 
+ 
+        const observer = new IntersectionObserver((entries) => { 
+            entries.forEach(entry => { 
+                if (entry.isIntersecting) { 
+                    animateSkillBars(); 
+                    observer.unobserve(entry.target); 
+                } 
+            }); 
+        }, observerOptions); 
+ 
+        const skillsSection = document.getElementById('skills'); 
+        if (skillsSection) { 
+            observer.observe(skillsSection); 
+        } 
+    </script> 
+</body> 
+</html>
